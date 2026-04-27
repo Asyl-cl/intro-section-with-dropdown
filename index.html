@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Intro section with dropdown navigation</title>
+</head>
+<body>
+    <style>
+    body {
+      font-family: sans-serif;
+    }
+    .overlay {
+      display: none;
+      background-color: rgba(0, 0, 0, 0.5);
+      inset: 0;
+      z-index: 10;
+    }
+    .current {
+      display: none;
+    }
+    .hidden {
+      display: none;
+    }
+    .btns {
+      z-index: 30;
+      display: none;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .left-nav {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+    .login {
+      background-color: white;
+      border: none;
+      text-align: center;
+      width: 120px;
+      height: 40px;
+    }
+    .register {
+      background-color: white;
+      border: 1px solid black;
+      border-radius: 10px;
+      text-align: center;
+      width: 120px;
+      height: 40px;
+    }
+    .main {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+    .icon{
+      width: 80px;
+    }
+    .main-photo {
+      display: block;
+      width: 450px;
+    }
+    h1 {
+      font-size: 80px;
+    }
+    .main-left {
+      display: flex;
+      flex-direction: column;
+      align-items: baseline;
+      gap: 50px;
+    }
+    .btn-learn {
+      background-color: black;
+      color: white;
+      border: none;
+      font-weight: bold;
+      border-radius: 10px;
+      text-align: center;
+      width: 140px;
+      height: 40px;
+    }
+    .info-text {
+      text-wrap-mode: wrap;
+    }
+    .btns {
+      display: none;
+    }
+    h1 {
+      font-size: 80px;
+    }
+
+    @media screen and (max-width: 750px) {
+      .btn-close {
+        background-color: transparent;
+        border: none;
+        display: none;
+        cursor: pointer;
+      }
+      .btn-burger {
+        background-color: transparent;
+        border: none;
+        display: block;
+        cursor: pointer;
+      }
+      .btn-close.visible {
+        display: block;
+      }
+      .btn-burger.hidden-btn {
+        display: none;
+      }
+      .btns {
+        display: flex;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+      }
+      .left-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        gap: 10px;
+      }
+      nav.open {
+        display: flex;
+      }
+      .buttons {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      nav {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 65%;
+        height: 100vh;
+        background: white;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 30px 20px;
+        gap: 20px;
+        z-index: 20;
+      }
+      .main {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+      .main-left {
+        align-items: center;
+        text-align: center;
+        gap: 30px;
+      }
+      .overlay.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+      }
+      .main-photo {
+        margin-top: 50px;
+        width: 350px;
+      }
+    }
+  </style>
+  <div class="overlay"></div>
+  <nav>
+    <div class="left-nav">
+      <img src="images/logo.svg">
+      <p>Features</p>
+      <p>Company</p>
+      <p>Careers</p>
+      <p>About</p>
+    </div>
+    <div class="buttons">
+      <button class="login">Login</button>
+      <button class="register">Register</button>
+    </div>
+  </nav>
+  <div class="btns">
+    <button class="btn-burger"><img src="images/icon-menu.svg"></button>
+    <button class="btn-close"><img src="images/icon-close-menu.svg"></button>
+  </div>
+  <div class="main">
+    <div class="main-left">
+      <h1>Make remote work</h1>
+      <p class="info-text">Get your team in sync, no matter your location. Streamline processes, create team rituals, and watch productivity soar.</p>
+      <button class="btn-learn">Learn more</button>
+      <div class="icons">
+        <img class="icon" src="images/client-databiz.svg">
+        <img class="icon" src="images/client-audiophile.svg">
+        <img class="icon" src="images/client-meet.svg">
+        <img class="icon" src="images/client-maker.svg">
+      </div>
+    </div>
+    <picture>
+      <source media="(max-width: 750px)" srcset="images/image-hero-mobile.png">
+      <img class="main-photo" src="images/image-hero-desktop.png">
+    </picture>
+  </div>
+  <script>
+    const btns = document.querySelector('.btns');
+    const btnBurger = document.querySelector('.btn-burger');
+    const btnClose = document.querySelector('.btn-close');
+    const nav = document.querySelector('nav');
+    const overlay = document.querySelector('.overlay')
+
+    btnBurger.addEventListener("click", function () {
+      btnBurger.classList.add("hidden-btn");
+      btnClose.classList.add("visible");
+      nav.classList.add("open");
+      overlay.classList.add("open");
+    });
+
+    btnClose.addEventListener("click", function () {
+      btnBurger.classList.remove("hidden-btn");
+      btnClose.classList.remove("visible");
+      nav.classList.remove("open");
+      overlay.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
